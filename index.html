@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samson Olabisi Portfolio</title>
+<meta name="description" content="Samson Olabisi: AI implementation and automation specialist. Roles, case studies and skills, taken only from the CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design tokens copied from src/Index.html (the AI Opportunity Board) so the portfolio looks native. Keep the two in step. */
+:root {
+  --page: #eceeea; --sheet: #ffffff; --sheet-2: #f4f6f2; --ink: #17201c; --muted: #5a6560; --faint: #87918b;
+  --rule: #e1e6df; --rule-2: #c9d1ca;
+  --band: #123b31; --band-2: #0d2f27; --band-ink: #f2f5f1; --band-muted: #a9beb4; --band-rule: rgba(242, 245, 241, .16);
+  --brass: #9c7329; --brass-soft: #f4ead6; --brass-ink: #6e4f17;
+  --green: #1d5c4b; --green-soft: #e3efe9; --green-mid: #3f7f6a; --sage: #a3afa8; --stone: #cfd6d0;
+  --primary: #123b31; --primary-ink: #f2f5f1; --focus: #b68a3c;
+  --shadow: 0 1px 0 rgba(18, 32, 26, .04), 0 10px 30px -18px rgba(18, 32, 26, .18);
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0a1310; --sheet: #101b17; --sheet-2: #15221d; --ink: #e4ebe6; --muted: #9aa8a1; --faint: #74827b;
+    --rule: #20302a; --rule-2: #2f3f38;
+    --band: #0f2a22; --band-2: #0b211b; --band-ink: #eef2ee; --band-muted: #94aba1; --band-rule: rgba(238, 242, 238, .12);
+    --brass: #d4ad67; --brass-soft: #2c2414; --brass-ink: #e6c88e;
+    --green: #86c9ae; --green-soft: #14281f; --green-mid: #5fa68c; --sage: #5f6f67; --stone: #2c3a33;
+    --primary: #d4ad67; --primary-ink: #151208; --focus: #d4ad67;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0a1310; --sheet: #101b17; --sheet-2: #15221d; --ink: #e4ebe6; --muted: #9aa8a1; --faint: #74827b;
+  --rule: #20302a; --rule-2: #2f3f38;
+  --band: #0f2a22; --band-2: #0b211b; --band-ink: #eef2ee; --band-muted: #94aba1; --band-rule: rgba(238, 242, 238, .12);
+  --brass: #d4ad67; --brass-soft: #2c2414; --brass-ink: #e6c88e;
+  --green: #86c9ae; --green-soft: #14281f; --green-mid: #5fa68c; --sage: #5f6f67; --stone: #2c3a33;
+  --primary: #d4ad67; --primary-ink: #151208; --focus: #d4ad67;
+  --shadow: none;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); }
+body { font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body.drawer-open { overflow: hidden; }
+a { color: var(--green); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.in { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Band (same as the board's header) ----------------------------------- */
+.band { background: linear-gradient(180deg, var(--band) 0%, var(--band-2) 100%); color: var(--band-ink); padding: 22px 0 0; }
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 19px; letter-spacing: .005em; }
+.brand svg { flex: none; }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.where { font-size: 13px; color: var(--band-muted); }
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 26px; align-items: end; padding: 38px 0 30px; }
+.hero-num { font-family: var(--serif); font-weight: 400; font-size: 112px; line-height: .8; letter-spacing: -.035em; color: var(--band-ink); }
+.hero-text { padding-bottom: 4px; max-width: 700px; }
+.hero-label { font-family: var(--serif); font-size: 26px; line-height: 1.15; margin: 0; color: var(--band-ink); }
+.hero-sum { margin: 12px 0 0; color: var(--band-ink); opacity: .92; }
+.hero-facts { margin: 8px 0 0; font-size: 14px; color: var(--band-muted); }
+.pipeline { border-top: 1px solid var(--band-rule); overflow-x: auto; scrollbar-width: none; }
+.pipeline::-webkit-scrollbar { display: none; }
+.stages { list-style: none; margin: 0; padding: 0; display: flex; min-width: max-content; }
+.stages li { position: relative; }
+.stages li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%) rotate(45deg);
+  border-top: 1px solid var(--band-rule); border-right: 1px solid var(--band-rule); }
+.stage { display: flex; align-items: baseline; gap: 9px; padding: 16px 22px 18px; background: none; border: 0; color: var(--band-muted);
+  cursor: pointer; text-align: left; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
+.stages li:first-child .stage { padding-left: 0; }
+.stage .n { font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--band-ink); }
+.stage .l { font-size: 13px; }
+.stage:hover .l, .stage[aria-pressed="true"] .l { color: var(--band-ink); }
+.stage[aria-pressed="true"] { border-bottom-color: var(--brass); }
+
+/* ---- Buttons ------------------------------------------------------------- */
+.btn { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; cursor: pointer;
+  padding: 9px 14px; border-radius: 8px; border: 1px solid var(--rule-2); background: var(--sheet); color: var(--ink); white-space: nowrap; }
+.btn:hover { border-color: var(--green-mid); }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--muted); padding-left: 8px; padding-right: 8px; }
+.btn.quiet:hover { color: var(--ink); border-color: var(--rule); }
+.btn.on-band { background: transparent; border-color: var(--band-rule); color: var(--band-ink); }
+.btn.on-band:hover { background: rgba(255, 255, 255, .06); border-color: rgba(242, 245, 241, .35); }
+.btn.sm { font-size: 13px; padding: 7px 11px; }
+
+/* ---- Layout -------------------------------------------------------------- */
+main { padding: 30px 0 60px; }
+.filter-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 22px; padding: 10px 14px; border-radius: 10px;
+  background: var(--brass-soft); color: var(--brass-ink); font-size: 14px; }
+.filter-note b { font-weight: 600; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.sec-h h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0; letter-spacing: -.005em; }
+.sec-h .count { font-size: 13px; color: var(--muted); }
+section + section { margin-top: 36px; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+.empty { padding: 22px; color: var(--muted); font-size: 14px; }
+
+/* ---- Featured work grid ---------------------------------------------------- */
+.cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.case { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 18px; cursor: pointer; background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.case:hover { border-color: var(--green-mid); transform: translateY(-1px); }
+.case .meta { font-size: 12.5px; color: var(--muted); }
+.case h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; margin: 0; }
+.case .lead { margin: 0; font-size: 14px; color: var(--muted); }
+.case .stat { display: flex; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); }
+.case .stat .v { font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--green); }
+.case .stat .k { font-size: 13px; color: var(--muted); }
+.case .more { font-size: 13px; font-weight: 500; color: var(--green); }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px;
+  background: var(--brass-soft); color: var(--brass-ink); margin-left: 6px; vertical-align: 1px; }
+
+/* ---- Timeline -------------------------------------------------------------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.role { position: relative; padding: 18px 20px 18px 22px; border-left: 3px solid var(--green-mid); }
+.role + .role { border-top: 1px solid var(--rule); }
+.timeline .role:first-child { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+.timeline .role:last-child { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+.role-top { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.role h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.role .org { color: var(--muted); font-size: 14px; }
+.role .when { font-size: 13px; color: var(--faint); white-space: nowrap; }
+.role .first { margin: 10px 0 0; font-size: 14.5px; }
+.role ul { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; }
+.role li + li { margin-top: 6px; }
+.role .toggle { margin-top: 8px; padding: 4px 0; background: none; border: 0; color: var(--green); font-size: 13px; font-weight: 500; cursor: pointer; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--sheet-2); border: 1px solid var(--rule); color: var(--muted); }
+button.tag { cursor: pointer; }
+button.tag:hover { border-color: var(--green-mid); color: var(--ink); }
+.tag.on { background: var(--green-soft); border-color: var(--green-mid); color: var(--green); }
+mark { background: var(--brass-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* ---- Skills matrix -------------------------------------------------------- */
+.skills { padding: 6px 18px 18px; }
+.sgroup { padding-top: 14px; }
+.sgroup h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin: 0 0 8px; }
+.skill { display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 6px 0; padding: 6px 10px; font-size: 13px; border-radius: 8px;
+  border: 1px solid var(--rule-2); background: var(--sheet); cursor: pointer; transition: border-color .15s, background .15s; }
+.skill:hover { border-color: var(--green-mid); }
+.skill .c { font-size: 11.5px; color: var(--faint); }
+.skill[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.skill[aria-pressed="true"] .c { color: inherit; opacity: .75; }
+.skill.listed { cursor: default; color: var(--muted); border-style: dashed; }
+.skill.listed:hover { border-color: var(--rule-2); }
+.skill.dim { opacity: .45; }
+.skills-note { font-size: 12.5px; color: var(--faint); margin: 12px 0 0; }
+.creds { padding: 16px 18px; font-size: 14px; }
+.creds p { margin: 0; }
+.creds p + p { margin-top: 8px; }
+.creds .k { display: block; font-size: 12.5px; color: var(--muted); }
+.foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--faint); }
+
+/* ---- Drawer ---------------------------------------------------------------- */
+.scrim { position: fixed; inset: 0; background: rgba(10, 19, 16, .45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--sheet); border-left: 1px solid var(--rule);
+  transform: translateX(100%); transition: transform .24s ease; z-index: 21; display: flex; flex-direction: column; }
+.drawer.on { transform: none; }
+.drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 24px 16px; border-bottom: 1px solid var(--rule); }
+.drawer-head .meta { font-size: 13px; color: var(--muted); }
+.drawer-head h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 4px 0 0; }
+.drawer-body { padding: 4px 24px 28px; overflow-y: auto; }
+.drawer-body h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin: 22px 0 8px; }
+.drawer-body p { margin: 0; }
+.drawer-body ul { margin: 0; padding-left: 18px; }
+.drawer-body li + li { margin-top: 6px; }
+.outcomes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.outcome { padding: 12px 14px; border-radius: 10px; background: var(--sheet-2); border: 1px solid var(--rule); }
+.outcome .v { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--green); }
+.outcome .k { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.src { font-size: 12px; color: var(--faint); margin-top: 22px !important; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .in { padding: 0 16px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 26px 0 22px; }
+  .hero-num { font-size: 76px; }
+  .hero-label { font-size: 21px; }
+  .stage { padding: 14px 14px 16px; }
+  .stage .n { font-size: 22px; }
+  .role { padding: 16px 16px 16px 18px; }
+  .drawer-head, .drawer-body { padding-left: 18px; padding-right: 18px; }
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div class="topline">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10.5" fill="none" stroke="rgba(242,245,241,.22)" stroke-width="2.2"/><circle cx="13" cy="13" r="10.5" fill="none" stroke="#d4ad67" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="66" stroke-dashoffset="17" transform="rotate(-90 13 13)"/></svg>
+        <span id="name"></span>
+      </div>
+      <div class="top-actions">
+        <span class="where" id="where"></span>
+        <a class="btn on-band" id="email" href="#"></a>
+        <a class="btn on-band" id="backToBoard" href="#" hidden>Back to the board</a>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-num num" id="heroNum"></div>
+      <div class="hero-text">
+        <p class="hero-label" id="heroLabel"></p>
+        <p class="hero-sum" id="heroSum"></p>
+        <p class="hero-facts" id="heroFacts"></p>
+      </div>
+    </div>
+    <nav class="pipeline" aria-label="Filter by discipline">
+      <ol class="stages" id="tracks"></ol>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="in">
+    <div class="filter-note" id="filterNote" role="status" hidden></div>
+    <div class="layout">
+      <div>
+        <section aria-labelledby="workH">
+          <div class="sec-h"><h2 id="workH">Featured work</h2><span class="count" id="workCount"></span></div>
+          <div class="cases" id="cases"></div>
+        </section>
+        <section aria-labelledby="rolesH">
+          <div class="sec-h"><h2 id="rolesH">Career</h2><span class="count" id="rolesCount"></span></div>
+          <ol class="timeline sheet" id="timeline"></ol>
+        </section>
+      </div>
+      <aside>
+        <section aria-labelledby="skillsH">
+          <div class="sec-h"><h2 id="skillsH">Skills and stack</h2></div>
+          <div class="sheet skills" id="skills"></div>
+        </section>
+        <section aria-labelledby="credsH">
+          <div class="sec-h"><h2 id="credsH">Education</h2></div>
+          <div class="sheet creds" id="creds"></div>
+        </section>
+      </aside>
+    </div>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div><div class="meta" id="dMeta"></div><h2 id="dTitle"></h2></div>
+    <button class="btn quiet" id="dClose" type="button" aria-label="Close">Close</button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+</div>
+
+<script>
+// @ts-check
+/* =============================================================================
+ * PORTFOLIO DATA
+ * Every line comes from the Master CV tab of the AI Job Tracker sheet. The tailored
+ * CVs the board makes reuse these same lines, so nothing here goes beyond them.
+ * `cv` holds the Master CV line IDs each item comes from. Don't add a fact or a
+ * number that has no CV line behind it.
+ * ========================================================================== */
+
+/** @typedef {'marketing' | 'ai' | 'product' | 'events'} TrackId */
+/** @typedef {{ id: TrackId, label: string }} Track */
+/** @typedef {{ id: string, text: string, tracks: TrackId[], skills: string[] }} Bullet */
+/** @typedef {{ id: string, title: string, org: string, when: string, bullets: Bullet[] }} Role */
+/** @typedef {{ value: string, label: string, cv: string }} Outcome */
+/**
+ * @typedef {{
+ *   id: string, title: string, org: string, when: string, tracks: TrackId[], status?: string,
+ *   lead: string, context: string, built: string[], stack: string[], skills: string[],
+ *   outcomes: Outcome[], cv: string[]
+ * }} CaseStudy
+ */
+/** @typedef {{ id: string, label: string, skills: string[] }} SkillGroup */
+
+const PORTFOLIO = {
+  person: {
+    name: 'Samson Olabisi',
+    headline: 'AI Implementation & Automation Specialist',
+    location: 'London, UK',
+    workPreference: 'Open to remote and hybrid roles',
+    email: 'samson_olabisi@hotmail.co.uk',
+    summary: 'I introduced generative AI to a B2B technology company that had no AI tools in place, led the rollout of AI-built websites and marketing portals, and am delivering a Vodafone API integration. A commercial grounding in B2B marketing, data and budgets means I scope AI around business outcomes rather than tools.',
+    hero: { value: '40%', label: 'faster campaign turnaround after bringing generative AI into a business that had none', cv: 'R1.1' }
+  },
+
+  /** @type {Track[]} */
+  tracks: [
+    { id: 'marketing', label: 'B2B Marketing & Growth' },
+    { id: 'ai', label: 'AI & Automation' },
+    { id: 'product', label: 'Portal & Product Engineering' },
+    { id: 'events', label: 'Events & Ops' }
+  ],
+
+  /** @type {Role[]} */
+  roles: [
+    { id: 'R1', title: 'Marketing Executive (AI Implementation & Change Management)', org: 'Tela Technology', when: 'August 2024 – Present', bullets: [
+      { id: 'R1.1', tracks: ['ai', 'marketing'], skills: ['Generative AI rollout and adoption', 'AI workflow design', 'Prompt design', 'Change management', 'Claude', 'ChatGPT'],
+        text: 'Introduced generative AI to a business with no prior AI tools, embedding Claude and ChatGPT into B2B campaign workflows for content, visual collateral and copy iteration, and cutting turnaround times by 40%.' },
+      { id: 'R1.2', tracks: ['product'], skills: ['AI-assisted web and portal development', 'Marketing automation', 'Lovable'],
+        text: 'Spearheaded end-to-end development of the Boxit portal using Lovable, delivering a robust web interface optimised for automated B2B marketing workflows.' },
+      { id: 'R1.3', tracks: ['product', 'ai'], skills: ['AI-assisted web and portal development', 'Generative AI rollout and adoption'],
+        text: 'Rolled out AI-built websites and marketing portals for the business.' },
+      { id: 'R1.4', tracks: ['ai'], skills: ['Generative AI rollout and adoption', 'Change management', 'Microsoft Copilot'],
+        text: 'Helped integrate Microsoft Copilot into the business as part of its first wave of AI adoption.' },
+      { id: 'R1.5', tracks: ['product'], skills: ['API integration', 'Requirements gathering', 'Process automation'],
+        text: 'Delivering the integration of a Vodafone API for broadband service qualification (SQ) checks for Telcoinabox Group UK, translating API specifications into an automated availability check (in progress).' },
+      { id: 'R1.6', tracks: ['marketing'], skills: ['Performance analytics and dashboards', 'Budget management'],
+        text: 'Improved marketing ROI by 15% by tracking spend and applying data-driven, AI-informed targeting.' },
+      { id: 'R1.7', tracks: ['marketing'], skills: ['Performance analytics and dashboards', 'Budget management', 'Stakeholder management'],
+        text: 'Built executive performance dashboards and budget reports that guide resource allocation and supplier decisions.' },
+      { id: 'R1.8', tracks: ['marketing'], skills: ['A/B testing', 'Cross-functional project delivery'],
+        text: 'Increased qualified audience engagement by 20% working with cross-functional teams on go-to-market strategy, backed by A/B testing and channel benchmarking.' }
+    ] },
+    { id: 'R2', title: 'Chief Operating Officer', org: 'The LAN Party', when: 'January 2022 – Present', bullets: [
+      { id: 'R2.1', tracks: ['events', 'ai'], skills: ['AI workflow design'],
+        text: 'Applied generative AI tools to prototype creative assets and event marketing collateral, significantly reducing external agency design costs.' },
+      { id: 'R2.2', tracks: ['events'], skills: ['Vendor management and negotiation', 'Stakeholder management'],
+        text: 'Led vendor sourcing and commercial negotiations with global brands including Square Enix, Nintendo, Bandai Namco and Red Bull, securing sponsorships and long-term contracts.' },
+      { id: 'R2.3', tracks: ['events'], skills: ['Vendor management and negotiation'],
+        text: 'Designed and implemented a sponsorship framework that drove revenue growth and supported an 88% repeat attendee rate.' },
+      { id: 'R2.4', tracks: ['events'], skills: ['Budget management', 'Vendor management and negotiation'],
+        text: 'Managed event budgets and supplier relationships to deliver large-scale live gaming events for 800+ attendees.' }
+    ] },
+    { id: 'R3', title: 'Marketing Executive', org: 'PEI Media (Private Equity)', when: 'August 2022 – September 2023', bullets: [
+      { id: 'R3.1', tracks: ['marketing'], skills: ['Cross-functional project delivery'],
+        text: 'Delivered integrated multi-channel campaigns that achieved 100% of commercial revenue targets across institutional investment sectors.' },
+      { id: 'R3.2', tracks: ['marketing'], skills: ['Performance analytics and dashboards'],
+        text: 'Analysed user conversion journeys and introduced data-driven segmentation, lifting digital conversion rates by 10%.' },
+      { id: 'R3.3', tracks: ['marketing'], skills: ['Stakeholder management', 'Performance analytics and dashboards'],
+        text: 'Owned performance tracking and stakeholder reporting across editorial, sales and design teams, keeping messaging on-brand and compliant while optimising spend.' }
+    ] },
+    { id: 'R4', title: 'Digital Marketing Specialist', org: 'Made in London', when: 'September 2021 – March 2022', bullets: [
+      { id: 'R4.1', tracks: ['marketing'], skills: [],
+        text: 'Supported integrated campaigns across paid search, social and web that contributed to 15% revenue growth across client accounts.' },
+      { id: 'R4.2', tracks: ['marketing'], skills: ['Performance analytics and dashboards', 'Budget management'],
+        text: 'Monitored ad spend and campaign KPIs, providing data-backed recommendations to optimise vendor allocations.' }
+    ] },
+    { id: 'P1', title: 'Automated Content Intelligence System', org: 'Independent project', when: '2026', bullets: [
+      { id: 'P1.1', tracks: ['ai'], skills: ['Google Apps Script', 'Process automation', 'AI workflow design'],
+        text: 'Designed and deployed an automated content research pipeline in Google Sheets and Google Apps Script, built with AI-assisted development, that pulls news from RSS, Reddit and Google News feeds.' },
+      { id: 'P1.2', tracks: ['ai'], skills: ['Gemini API', 'Gemini'],
+        text: 'Integrated the Gemini API to score and rank stories on recency, online buzz and audience fit, automatically surfacing priority topics and generating content ideas.' },
+      { id: 'P1.3', tracks: ['ai'], skills: ['Process automation', 'Marketing automation'],
+        text: 'Automated a content calendar, performance logging, a weekly email digest and data-archiving rules.' }
+    ] }
+  ],
+
+  /** @type {CaseStudy[]} */
+  cases: [
+    { id: 'genai', title: 'Bringing generative AI into a business that had none', org: 'Tela Technology', when: '2024 – Present', tracks: ['ai', 'marketing'],
+      lead: 'First AI tools in a B2B technology company, embedded into everyday campaign work.',
+      context: 'Tela Technology, a B2B technology company, had no AI tools in place.',
+      built: ['Embedded Claude and ChatGPT into B2B campaign workflows for content, visual collateral and copy iteration.', 'Helped integrate Microsoft Copilot as part of the business’s first wave of AI adoption.'],
+      stack: ['Claude', 'ChatGPT', 'Microsoft Copilot'],
+      skills: ['Generative AI rollout and adoption', 'AI workflow design', 'Prompt design', 'Change management', 'Claude', 'ChatGPT', 'Microsoft Copilot'],
+      outcomes: [{ value: '40%', label: 'cut in campaign turnaround times', cv: 'R1.1' }],
+      cv: ['R1.1', 'R1.4'] },
+    { id: 'boxit', title: 'The Boxit portal', org: 'Tela Technology', when: '2024 – Present', tracks: ['product', 'ai'],
+      lead: 'An end-to-end portal built in Lovable for automated B2B marketing workflows.',
+      context: 'The business needed web interfaces for its B2B marketing, and was rolling out AI-built websites and marketing portals.',
+      built: ['Spearheaded end-to-end development of the Boxit portal using Lovable.', 'Delivered a web interface optimised for automated B2B marketing workflows.', 'Rolled out AI-built websites and marketing portals for the business.'],
+      stack: ['Lovable'],
+      skills: ['AI-assisted web and portal development', 'Marketing automation', 'Generative AI rollout and adoption', 'Lovable'],
+      outcomes: [],
+      cv: ['R1.2', 'R1.3'] },
+    { id: 'vodafone', title: 'Automated broadband availability checks', org: 'Tela Technology, for Telcoinabox Group UK', when: 'In progress', status: 'In progress', tracks: ['product'],
+      lead: 'Turning a Vodafone API specification into an automated service qualification check.',
+      context: 'Telcoinabox Group UK needed broadband service qualification (SQ) checks through a Vodafone API.',
+      built: ['Translating the Vodafone API specifications into an automated availability check.'],
+      stack: ['Vodafone API'],
+      skills: ['API integration', 'Requirements gathering', 'Process automation'],
+      outcomes: [],
+      cv: ['R1.5'] },
+    { id: 'performance', title: 'Marketing performance the business can steer by', org: 'Tela Technology', when: '2024 – Present', tracks: ['marketing'],
+      lead: 'Spend tracking, dashboards and testing that lifted ROI and engagement.',
+      context: 'Leadership needed clear performance and budget reporting to guide resource allocation and supplier decisions.',
+      built: ['Built executive performance dashboards and budget reports.', 'Tracked spend and applied data-driven, AI-informed targeting.', 'Worked with cross-functional teams on go-to-market strategy, backed by A/B testing and channel benchmarking.'],
+      stack: ['Performance dashboards', 'A/B testing'],
+      skills: ['Performance analytics and dashboards', 'Budget management', 'Stakeholder management', 'A/B testing', 'Cross-functional project delivery'],
+      outcomes: [{ value: '15%', label: 'better marketing ROI', cv: 'R1.6' }, { value: '20%', label: 'more qualified audience engagement', cv: 'R1.8' }],
+      cv: ['R1.6', 'R1.7', 'R1.8'] },
+    { id: 'pei', title: 'Campaigns that hit every revenue target', org: 'PEI Media (Private Equity)', when: '2022 – 2023', tracks: ['marketing'],
+      lead: 'Multi-channel campaigns and conversion work for institutional investment sectors.',
+      context: 'PEI Media ran campaigns across institutional investment sectors with editorial, sales and design teams involved.',
+      built: ['Delivered integrated multi-channel campaigns.', 'Analysed user conversion journeys and introduced data-driven segmentation.', 'Owned performance tracking and stakeholder reporting, keeping messaging on-brand and compliant while optimising spend.'],
+      stack: ['Segmentation', 'Performance tracking'],
+      skills: ['Cross-functional project delivery', 'Performance analytics and dashboards', 'Stakeholder management'],
+      outcomes: [{ value: '100%', label: 'of commercial revenue targets achieved', cv: 'R3.1' }, { value: '10%', label: 'lift in digital conversion rates', cv: 'R3.2' }],
+      cv: ['R3.1', 'R3.2', 'R3.3'] },
+    { id: 'lan', title: 'Sponsorships for live gaming events', org: 'The LAN Party', when: '2022 – Present', tracks: ['events', 'ai'],
+      lead: 'A sponsorship framework and brand deals behind large-scale live events.',
+      context: 'As COO of The LAN Party, responsible for event budgets, suppliers and sponsorship.',
+      built: ['Designed and implemented a sponsorship framework that drove revenue growth.', 'Led vendor sourcing and commercial negotiations with global brands including Square Enix, Nintendo, Bandai Namco and Red Bull, securing sponsorships and long-term contracts.', 'Managed event budgets and supplier relationships.', 'Applied generative AI tools to prototype creative assets and event marketing collateral, significantly reducing external agency design costs.'],
+      stack: ['Generative AI tools'],
+      skills: ['Vendor management and negotiation', 'Stakeholder management', 'Budget management', 'AI workflow design'],
+      outcomes: [{ value: '88%', label: 'repeat attendee rate', cv: 'R2.3' }, { value: '800+', label: 'attendees at large-scale live events', cv: 'R2.4' }],
+      cv: ['R2.1', 'R2.2', 'R2.3', 'R2.4'] },
+    { id: 'content', title: 'Automated Content Intelligence System', org: 'Independent project', when: '2026', tracks: ['ai'],
+      lead: 'A content research pipeline that finds, scores and schedules stories with the Gemini API.',
+      context: 'An independent project to automate content research and planning.',
+      built: ['Designed and deployed a content research pipeline in Google Sheets and Google Apps Script, built with AI-assisted development, pulling news from RSS, Reddit and Google News feeds.', 'Integrated the Gemini API to score and rank stories on recency, online buzz and audience fit, surfacing priority topics and generating content ideas.', 'Automated a content calendar, performance logging, a weekly email digest and data-archiving rules.'],
+      stack: ['Google Apps Script', 'Google Sheets', 'Gemini API'],
+      skills: ['Google Apps Script', 'Gemini API', 'Gemini', 'Process automation', 'Marketing automation', 'AI workflow design'],
+      outcomes: [],
+      cv: ['P1.1', 'P1.2', 'P1.3'] }
+  ],
+
+  /** @type {SkillGroup[]} The Master CV's own skill groups (S1 to S4). */
+  skillGroups: [
+    { id: 'S1', label: 'AI implementation', skills: ['Generative AI rollout and adoption', 'AI workflow design', 'AI-assisted web and portal development', 'Prompt design', 'Process automation'] },
+    { id: 'S2', label: 'Change and consulting', skills: ['Change management', 'Stakeholder management', 'Requirements gathering', 'Cross-functional project delivery', 'Vendor management and negotiation', 'Budget management'] },
+    { id: 'S3', label: 'Integration and data', skills: ['API integration', 'Google Apps Script', 'Gemini API', 'Marketing automation', 'Performance analytics and dashboards', 'A/B testing'] },
+    { id: 'S4', label: 'Tools', skills: ['Claude', 'ChatGPT', 'Gemini', 'Microsoft Copilot', 'Lovable', 'Midjourney', 'Canva', 'Adobe Creative Suite', 'HubSpot', 'Salesforce', 'Google Analytics', 'WordPress', 'Microsoft 365', 'Google Workspace'] }
+  ],
+
+  education: [{ title: 'BA Digital Media (2:1)', org: 'Canterbury Christ Church University', cv: 'E1' }],
+  certifications: [
+    { title: 'Google Analytics Certification', org: 'Google', cv: 'C1' },
+    { title: 'HubSpot Inbound Marketing Certification', org: 'HubSpot', cv: 'C2' }
+  ]
+};
+
+/* =============================================================================
+ * VIEW
+ * ========================================================================== */
+(function () {
+  const P = PORTFOLIO;
+  const $ = id => /** @type {HTMLElement} */ (document.getElementById(id));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  /** @type {{ track: 'all' | TrackId, skill: string | null, open: Record<string, boolean> }} */
+  const state = { track: 'all', skill: null, open: {} };
+  const trackLabel = id => (P.tracks.find(t => t.id === id) || { label: id }).label;
+
+  const allBullets = P.roles.flatMap(r => r.bullets);
+  const bulletOk = b => (state.track === 'all' || b.tracks.includes(state.track)) && (!state.skill || b.skills.includes(state.skill));
+  const caseOk = c => (state.track === 'all' || c.tracks.includes(state.track)) && (!state.skill || c.skills.includes(state.skill));
+  // How many roles and case studies use a skill (within the chosen discipline).
+  const skillUses = skill => {
+    const inTrack = x => state.track === 'all' || x.tracks.includes(state.track);
+    const roles = P.roles.filter(r => r.bullets.some(b => inTrack(b) && b.skills.includes(skill))).length;
+    return roles + P.cases.filter(c => inTrack(c) && c.skills.includes(skill)).length;
+  };
+  const usedAnywhere = skill => allBullets.some(b => b.skills.includes(skill)) || P.cases.some(c => c.skills.includes(skill));
+
+  function renderHeader() {
+    document.title = P.person.name + ' Portfolio';
+    $('name').textContent = P.person.name;
+    $('where').textContent = P.person.headline;
+    $('heroNum').textContent = P.person.hero.value;
+    $('heroLabel').textContent = P.person.hero.label;
+    $('heroSum').textContent = P.person.summary;
+    $('heroFacts').textContent = P.person.location + ' · ' + P.person.workPreference;
+    const mail = /** @type {HTMLAnchorElement} */ ($('email'));
+    mail.href = 'mailto:' + P.person.email;
+    mail.textContent = P.person.email;
+    const items = [{ id: 'all', label: 'All' }].concat(P.tracks);
+    $('tracks').innerHTML = items.map(t => {
+      const n = t.id === 'all' ? P.cases.length : P.cases.filter(c => c.tracks.includes(/** @type {TrackId} */ (t.id))).length;
+      return '<li><button type="button" class="stage" data-track="' + t.id + '" aria-pressed="' + (state.track === t.id) + '">' +
+        '<span class="n num">' + n + '</span><span class="l">' + esc(t.label) + '</span></button></li>';
+    }).join('');
+  }
+
+  function renderNote() {
+    const parts = [];
+    if (state.track !== 'all') parts.push('<b>' + esc(trackLabel(state.track)) + '</b>');
+    if (state.skill) parts.push('using <b>' + esc(state.skill) + '</b>');
+    $('filterNote').hidden = !parts.length;
+    $('filterNote').innerHTML = parts.length ? 'Showing work in ' + parts.join(' ') +
+      ' <button type="button" class="btn sm" data-clear="1">Show everything</button>' : '';
+  }
+
+  function renderCases() {
+    const list = P.cases.filter(caseOk);
+    $('workCount').textContent = list.length + ' of ' + P.cases.length;
+    $('cases').innerHTML = list.length ? list.map(c => {
+      const o = c.outcomes[0];
+      return '<button type="button" class="case" data-case="' + c.id + '">' +
+        '<span class="meta">' + esc(c.org) + ' · ' + esc(c.when) + (c.status ? '<span class="badge">' + esc(c.status) + '</span>' : '') + '</span>' +
+        '<h3>' + esc(c.title) + '</h3><p class="lead">' + esc(c.lead) + '</p>' +
+        (o ? '<span class="stat"><span class="v num">' + esc(o.value) + '</span><span class="k">' + esc(o.label) + '</span></span>'
+           : '<span class="stat"><span class="more">Read the case study</span></span>') +
+        '</button>';
+    }).join('') : '<p class="empty sheet">No case studies match. <button type="button" class="btn sm" data-clear="1">Show everything</button></p>';
+  }
+
+  function renderTimeline() {
+    const filtering = state.track !== 'all' || !!state.skill;
+    const roles = P.roles.map(r => ({ r, hits: r.bullets.filter(bulletOk) })).filter(x => x.hits.length);
+    $('rolesCount').textContent = roles.length + ' of ' + P.roles.length;
+    $('timeline').innerHTML = roles.length ? roles.map(({ r, hits }) => {
+      const open = filtering || !!state.open[r.id];
+      const shown = open ? hits : hits.slice(0, 1);
+      const tags = Array.from(new Set(r.bullets.flatMap(b => b.skills)));
+      return '<li class="role"><div class="role-top"><div><h3>' + esc(r.title) + '</h3><div class="org">' + esc(r.org) + '</div></div>' +
+        '<div class="when">' + esc(r.when) + '</div></div>' +
+        '<ul id="b-' + r.id + '">' + shown.map(b => '<li>' + esc(b.text) + '</li>').join('') + '</ul>' +
+        (!filtering && r.bullets.length > 1 ? '<button type="button" class="toggle" data-role="' + r.id + '" aria-expanded="' + open + '" aria-controls="b-' + r.id + '">' +
+          (open ? 'Show less' : 'Show all ' + r.bullets.length + ' achievements') + '</button>' : '') +
+        (tags.length ? '<div class="tags">' + tags.map(t => '<button type="button" class="tag' + (state.skill === t ? ' on' : '') + '" data-skill="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' : '') +
+        '</li>';
+    }).join('') : '<li class="empty">No roles match. <button type="button" class="btn sm" data-clear="1">Show everything</button></li>';
+  }
+
+  function renderSkills() {
+    $('skills').innerHTML = P.skillGroups.map(g => '<div class="sgroup"><h3>' + esc(g.label) + '</h3>' + g.skills.map(s => {
+      if (!usedAnywhere(s)) return '<span class="skill listed" title="On the CV, without a specific example yet">' + esc(s) + '</span>';
+      const n = skillUses(s);
+      return '<button type="button" class="skill' + (n ? '' : ' dim') + '" data-skill="' + esc(s) + '" aria-pressed="' + (state.skill === s) + '">' +
+        esc(s) + '<span class="c num">' + n + '</span></button>';
+    }).join('') + '</div>').join('') +
+      '<p class="skills-note">Click a skill to see the roles and case studies that use it. Dashed skills are on the CV without a specific example yet.</p>';
+    $('creds').innerHTML = P.education.concat(P.certifications).map(e => '<p>' + esc(e.title) + '<span class="k">' + esc(e.org) + '</span></p>').join('');
+  }
+
+  function render() { renderHeader(); renderNote(); renderCases(); renderTimeline(); renderSkills(); }
+
+  /* ---- Drawer ---- */
+  let lastFocus = /** @type {HTMLElement | null} */ (null);
+  function openCase(id) {
+    const c = P.cases.find(x => x.id === id);
+    if (!c) return;
+    lastFocus = /** @type {HTMLElement} */ (document.activeElement);
+    $('dMeta').innerHTML = esc(c.org) + ' · ' + esc(c.when) + (c.status ? '<span class="badge">' + esc(c.status) + '</span>' : '');
+    $('dTitle').textContent = c.title;
+    $('dBody').innerHTML =
+      '<h3>Context</h3><p>' + esc(c.context) + '</p>' +
+      '<h3>What I built and delivered</h3><ul>' + c.built.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+      '<h3>Stack</h3><div class="tags">' + c.stack.map(s => '<span class="tag">' + esc(s) + '</span>').join('') + '</div>' +
+      (c.outcomes.length ? '<h3>Outcomes</h3><div class="outcomes">' + c.outcomes.map(o => '<div class="outcome"><div class="v num">' + esc(o.value) + '</div><div class="k">' + esc(o.label) + '</div></div>').join('') + '</div>' : '') +
+      '<h3>Disciplines</h3><div class="tags">' + c.tracks.map(t => '<button type="button" class="tag" data-track="' + t + '" data-close="1">' + esc(trackLabel(t)) + '</button>').join('') + '</div>';
+    $('drawer').classList.add('on'); $('scrim').classList.add('on');
+    $('drawer').setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+    $('dClose').focus();
+    try { history.replaceState(null, '', '#case=' + c.id); } catch (e) { /* not allowed in some frames */ }
+  }
+  function closeCase() {
+    if (!$('drawer').classList.contains('on')) return;
+    $('drawer').classList.remove('on'); $('scrim').classList.remove('on');
+    $('drawer').setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', ev => {
+    const el = /** @type {HTMLElement} */ (ev.target).closest('[data-track],[data-skill],[data-case],[data-role],[data-clear]');
+    if (!el) { if (ev.target === $('scrim')) closeCase(); return; }
+    const d = /** @type {HTMLElement} */ (el).dataset;
+    if (d.close) closeCase();
+    if (d.clear) { state.track = 'all'; state.skill = null; }
+    else if (d.track) state.track = /** @type {any} */ (d.track);
+    else if (d.skill) state.skill = state.skill === d.skill ? null : d.skill;
+    else if (d.role) state.open[d.role] = !state.open[d.role];
+    else if (d.case) { openCase(d.case); return; }
+    render();
+  });
+  $('dClose').addEventListener('click', closeCase);
+  document.addEventListener('keydown', ev => {
+    if (!$('drawer').classList.contains('on')) return;
+    if (ev.key === 'Escape') { closeCase(); return; }
+    if (ev.key === 'Tab') { // keep focus inside the drawer
+      const f = Array.from($('drawer').querySelectorAll('button, a[href]'));
+      const first = /** @type {HTMLElement} */ (f[0]), last = /** @type {HTMLElement} */ (f[f.length - 1]);
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  $('foot').textContent = 'Built by ' + P.person.name + '. Every role, number and project on this page comes from my CV.';
+  render();
+  const m = /#case=([a-z0-9-]+)/.exec(location.hash);
+  if (m) openCase(m[1]);
+})();
+</script>
+</body>
+</html>
